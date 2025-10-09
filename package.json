@@ -1,0 +1,22 @@
+{
+    "name": "chapeau-bas",
+    "version": "1.0.0",
+    "description": "",
+    "main": "app.js",
+    "scripts": {
+        "dev": "nodemon --env-file-if-exists=.env",
+        "start": "node --env-file-if-exists=.env"
+    },
+    "author": "Marek Kandulski",
+    "license": "MIT",
+    "type": "module",
+    "dependencies": {
+        "bcrypt": "^6.0.0",
+        "express": "^5.1.0",
+        "https": "^1.0.0",
+        "method-override": "^3.0.0"
+    },
+    "devDependencies": {
+        "nodemon": "^3.1.9"
+    }
+}

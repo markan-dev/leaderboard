@@ -1,0 +1,22 @@
+import path from "path";
+import { readdir } from "fs/promises";
+
+const jsFileRegExp = /\.c|m?js$/;
+
+export function sendResponse(res, statusCode, json) {
+    res.status(statusCode);
+    if (json) {
+        res.json(json);
+    } else {
+        res.end();
+    }
+}
+
+export async function importDir(dir) {
+    const dirContent = await readdir(dir);
+    return await Promise.all(
+        dirContent
+            .filter((f) => jsFileRegExp.test(f))
+            .map(async (f) => await import(path.join(dir, f))),
+    );
+}
