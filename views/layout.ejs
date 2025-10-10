@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <% public.styles.forEach((style) => { %>
+            <link rel="stylesheet" href="<%= style %>">
+        <% }) %>
+        <title>Chapeau Bas - <%= title %></title>
+    </head>
+    <body data-bs-theme="dark" class="d-flex flex-column min-vh-100">
+        <% if(typeof disableNavbar === "undefined") { %>
+        <header class="sticky-top shadow">
+            <%- include("./partials/navbar") %>
+        </header>
+        <% } %>
+        <main>
+            <%- body %>
+        </main>
+        <footer class="text-center">
+            <%- include("./partials/footer") %>
+        </footer>
+        <% public.scripts.forEach((script) => { %>
+            <script src="<%= script %>"></script>
+        <% }) %>
+    </body>
+</html>

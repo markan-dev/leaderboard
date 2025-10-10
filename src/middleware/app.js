@@ -8,7 +8,7 @@ function sendHttpError(res, err, render) {
             message: err.message,
             isPostError: err.isPostError,
         };
-        res.status(err.statusCode).json(errInfo);
+        res.status(err.statusCode).render("error", errInfo);
     } else {
         sendResponse(res, err.statusCode, { message: err.message });
     }

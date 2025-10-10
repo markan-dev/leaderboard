@@ -1,12 +1,11 @@
-import express from "express";
-import path from "path";
+import config from "./src/config/index.js";
+import express, { Router } from "express";
+import expressLayouts from "express-ejs-layouts";
 import https from "https";
 import method_override from "method-override";
-import { readFileSync } from "fs";
-import config from "./src/config/index.js";
+import path from "path";
 import { notFound, catchErrors } from "./src/middleware/app.js";
-import { importDir } from "./src/utils.js";
-import { readFile } from "fs/promises";
+import { readdir, readFile } from "fs/promises";
 
 const app = express();
 
@@ -15,24 +14,39 @@ const pathTo = (relPath) => path.join(import.meta.dirname, relPath);
 app.locals.api = config.api;
 app.locals.public = config.publicFiles;
 
-app.use(express.urlencoded({ extended: true }));
-app.use(method_override("_method"));
-app.use(express.static(pathTo(config.dirs.public)));
+app.set("view engine", "ejs");
+app.set("views", pathTo(config.dirs.views));
 
-importDir(pathTo(config.dirs.routes)).then(async (routes) => {
-    routes.forEach((r) => app.use(r.default));
-    app.all("*_", notFound);
-    app.use(catchErrors);
+app.use(
+    express.urlencoded({ extended: true }),
+    method_override("_method"),
+    express.static(pathTo(config.dirs.public)),
+    expressLayouts,
+);
 
-    const [key, cert] = await Promise.all(
-        [config.ssl.keyPath, config.ssl.certPath].map((p) =>
-            readFile(pathTo(p)),
-        ),
-    );
+const routesDir = pathTo(config.dirs.routes);
+const files = await readdir(routesDir);
+const routes = await Promise.all(
+    files
+        .filter((f) => /\.c|m?js$/.test(f))
+        .map(async (f) => await import(path.join(routesDir, f))),
+);
 
-    https
-        .createServer({ key, cert }, app)
-        .listen(config.server.port, config.server.host, () => {
-            console.log(`https://${config.server.host}:${config.server.port}`);
-        });
-});
+routes
+    .map((r) => r.default)
+    .filter((r) => r instanceof Router)
+    .forEach((r) => app.use(r));
+
+app.all("*_", notFound);
+app.use(catchErrors);
+
+const sslCfgPaths = [config.ssl.keyPath, config.ssl.certPath];
+const [key, cert] = await Promise.all(
+    sslCfgPaths.map((p) => readFile(pathTo(p))),
+);
+
+https
+    .createServer({ key, cert }, app)
+    .listen(config.server.port, config.server.host, () => {
+        console.log(`https://${config.server.host}:${config.server.port}`);
+    });

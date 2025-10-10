@@ -1,9 +1,6 @@
 const publicFilesConfig = {
-    styles: [],
-    scripts: [],
-    images: {
-        icon: "/img/icon.png",
-    },
+    styles: ["/css/style.css"],
+    scripts: ["/js/main.js"],
 };
 
 export default publicFilesConfig;
