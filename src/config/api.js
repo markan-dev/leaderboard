@@ -1,11 +1,14 @@
 export const apiConfig = {
-    get: {
-        home: "/",
-        leaderboard: "/leaderboard",
+    app: {
+        get: {
+            home: "/",
+        },
     },
-    post: {},
-    put: {},
-    delete: {},
+    player: {
+        get: {
+            leaderboard: "/leaderboard",
+        },
+    },
 };
 
 export default apiConfig;

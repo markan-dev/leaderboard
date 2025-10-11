@@ -1,4 +1,5 @@
 import api from "./api.js";
+import db from "./db.js";
 import dirs from "./dirs.js";
 import publicFiles from "./public-files.js";
 import server from "./server.js";
@@ -19,6 +20,7 @@ requiredEnvVariables.forEach((key) => {
 
 const config = {
     api,
+    db,
     dirs,
     publicFiles,
     server,

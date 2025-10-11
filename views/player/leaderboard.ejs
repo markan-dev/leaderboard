@@ -1,0 +1,8 @@
+<%- contentFor("title") %>
+Leaderboard
+<%- contentFor("body") %>
+Leaderboard
+<%
+for (const player of players) { %>
+    <%- include("./partials/player", player) %>
+<% } %>

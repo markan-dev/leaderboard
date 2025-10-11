@@ -1,5 +1,5 @@
-import { sendResponse } from "../utils.js";
-import HttpError from "../http-error.js";
+import { sendResponse } from "../app/utils.js";
+import HttpError from "../app/http-error.js";
 
 function sendHttpError(res, err, render) {
     if (render) {
