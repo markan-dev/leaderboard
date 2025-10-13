@@ -2,3 +2,4 @@ certs
 .env
 .direnv
 node_modules
+store
