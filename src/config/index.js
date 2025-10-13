@@ -1,4 +1,6 @@
 import api from "./api.js";
+import auth from "./auth.js";
+import session from "./session.js";
 import db from "./db.js";
 import dirs from "./dirs.js";
 import publicFiles from "./public-files.js";
@@ -20,10 +22,12 @@ requiredEnvVariables.forEach((key) => {
 
 const config = {
     api,
+    auth,
     db,
     dirs,
     publicFiles,
     server,
+    session,
     ssl,
 };
 

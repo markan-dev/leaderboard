@@ -8,3 +8,13 @@ export function sendResponse(res, statusCode, json) {
         res.end();
     }
 }
+
+export const asyncHandler =
+    (fn) =>
+    (...args) => {
+        const result = fn(...args);
+        const next = args[args.length - 1];
+        return Promise.resolve(result).catch(next);
+    };
+
+export const isJsFile = (filename) => /\.c|m?js$/.test(filename);

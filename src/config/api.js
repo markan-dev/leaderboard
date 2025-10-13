@@ -1,14 +1,19 @@
-export const apiConfig = {
-    app: {
-        get: {
-            home: "/",
-        },
+export default {
+    get: {
+        dashboard: "/dashboard",
+        home: "/",
+        leaderboard: "/leaderboard",
+        logIn: "/login",
+        logOut: "/logout",
     },
-    player: {
-        get: {
-            leaderboard: "/leaderboard",
-        },
+    post: {
+        logIn: "/login",
+        createPlayer: "/player",
+    },
+    put: {
+        player: "/player",
+    },
+    delete: {
+        player: "/player",
     },
 };
-
-export default apiConfig;

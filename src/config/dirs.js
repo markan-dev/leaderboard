@@ -1,7 +1,5 @@
-const dirsConfig = {
+export default {
     public: "public",
     routes: "src/routes",
     views: "views",
 };
-
-export default dirsConfig;

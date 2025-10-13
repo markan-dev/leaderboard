@@ -3,8 +3,12 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <% public.styles.forEach((style) => { %>
+        <link rel="icon" type="image/png" href="//www.chapeaubasgame.com/cdn/shop/files/kapel-removebg-preview.png?crop=center&amp;height=32&amp;v=1751482625&amp;width=32">
+        <% public.styles.default.forEach((style) => { %>
             <link rel="stylesheet" href="<%= style %>">
+        <% }) %>
+        <% public.scripts.default.forEach((script) => { %>
+            <script src="<%= script %>" defer type="module"></script>
         <% }) %>
         <title>Chapeau Bas - <%= title %></title>
     </head>
@@ -16,12 +20,10 @@
         <% } %>
         <main>
             <%- body %>
+            <div id="alert-container"></div>
         </main>
         <footer class="text-center">
             <%- include("./partials/footer") %>
         </footer>
-        <% public.scripts.forEach((script) => { %>
-            <script src="<%= script %>"></script>
-        <% }) %>
     </body>
 </html>
