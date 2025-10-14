@@ -5,6 +5,7 @@ export function displayAlert(text, ...classes) {
     alertNode.classList.add("alert", ...classes);
     alertNode.textContent = text;
     alertContainer.insertAdjacentElement("afterbegin", alertNode);
+    setTimeout(() => alertNode.remove(), 2000);
 }
 
 export function displayError(message, code) {

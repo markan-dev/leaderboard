@@ -1,18 +1,19 @@
 export default class Player {
     #node;
-    #username;
-    #score;
+    #animationIntervalHandle;
 
-    constructor(node, { username, score }) {
+    constructor(node) {
         this.node = node;
-        this.username = username;
-        this.score = score;
     }
 
-    static from(node) {
-        const username = node.getAttribute("data-username");
-        const score = parseInt(node.getAttribute("data-score"), 10);
-        return new Player(node, { username, score });
+    static clone(template, { id, username, score }) {
+        const clone = template.content.cloneNode(true);
+        const node = clone.querySelector(".player");
+        const player = new Player(node);
+        player.id = id;
+        player.username = username;
+        player.score = score;
+        return player;
     }
 
     dispose() {
@@ -27,28 +28,35 @@ export default class Player {
         this.#node = node;
     }
 
+    get id() {
+        return parseInt(this.#node.getAttribute("data-id"), 10);
+    }
+
+    set id(id) {
+        this.#node.setAttribute("data-id", id);
+    }
+
     get username() {
-        return this.#username;
+        return this.#node.getAttribute("data-username");
     }
 
     set username(username) {
+        this.#node.setAttribute("data-username", username);
         this.#node.querySelector(".username").textContent = username;
-        this.#username = username;
     }
 
     get score() {
-        return this.#score;
+        return parseInt(this.#node.getAttribute("data-score"), 10);
     }
 
     set score(score) {
         this.#node.setAttribute("data-score", score);
         this.#node.querySelector(".score").textContent = score;
-        this.#score = score;
     }
 
-    #connectBtnClicked(cls, handler) {
-        const btn = this.#node.querySelector(cls);
-        btn.addEventListener("click", (_) => handler(this));
+    animate(callback) {
+        clearInterval(this.#animationIntervalHandle);
+        this.#animationIntervalHandle = setInterval(callback, 500);
     }
 
     connectDeleted(handler) {
@@ -61,5 +69,10 @@ export default class Player {
 
     connectScoreDecreased(handler) {
         this.#connectBtnClicked(".decrease-score-btn", handler);
+    }
+
+    #connectBtnClicked(cls, handler) {
+        const btn = this.#node.querySelector(cls);
+        btn.addEventListener("click", (_) => handler(this));
     }
 }

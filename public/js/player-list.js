@@ -10,67 +10,74 @@ const socket = io.connect();
 
 function createPlayers(nodes) {
     return new Map(
-        Array.from(nodes).map((node) => [
-            parseInt(node.getAttribute("data-id"), 10),
-            Player.from(node),
-        ]),
+        Array.from(nodes)
+            .map((node) => new Player(node))
+            .map((player) => [player.id, player]),
     );
 }
 
-const deletePlayer = (id) => (_) => {
+const deletePlayer = (player) => {
     const req = {
-        action: `${playerListConfig.api.delete.player}/${id}`,
+        action: `${playerListConfig.api.delete.player}/${player.id}`,
         method: "delete",
     };
     makeRequest(req, (_) => displayAlert("Deleted player.", "success"));
 };
 
-const modifyPlayerScore = (id, transform) => (player) => {
+const modifyPlayerScore = (transform) => (player) => {
     const req = {
-        action: `${playerListConfig.api.put.setPlayerScore}/${id}`,
+        action: `${playerListConfig.api.put.setPlayerScore}/${player.id}`,
         method: "put",
         body: { score: transform(player.score) },
     };
     makeRequest(req, (_) => displayAlert("Player score updated.", "success"));
 };
 
-function connectPlayerEvents(id, player) {
-    player.connectDeleted(deletePlayer(id));
-    player.connectScoreIncreased(modifyPlayerScore(id, (s) => s + 1));
-    player.connectScoreDecreased(modifyPlayerScore(id, (s) => s - 1));
+function connectPlayerEvents(player) {
+    player.connectDeleted(deletePlayer);
+    player.connectScoreIncreased(modifyPlayerScore((s) => s + 1));
+    player.connectScoreDecreased(modifyPlayerScore((s) => s - 1));
 }
 
-function updatePlayerPosition(id, player) {
-    let max = -Infinity;
-    let max_id = null;
-    for (const [other_id, other] of players.entries()) {
-        if (other_id === id) {
-            continue;
-        }
-        const cmpResult = playerListConfig.cmp(player, other);
-        if (cmpResult < 0 && cmpResult > max) {
-            max = cmpResult;
-            max_id = other_id;
-        }
+function updatePlayerPosition(player) {
+    moveUp(player);
+    moveDown(player);
+}
+
+function moveUp(player) {
+    const prevNode = player.node.previousElementSibling;
+    if (prevNode && playerListConfig.cmp(player, new Player(prevNode)) < 0) {
+        playerList.insertBefore(player.node, prevNode);
+        player.animate(() => moveUp(player));
     }
-    playerList.insertBefore(player.node, players.get(max_id)?.node);
 }
 
-socket.on("playerCreated", ({ id, ...fields }) => {
-    const clone = playerTemplate.content.cloneNode(true);
-    const node = clone.querySelector(".player");
-    const player = new Player(node, fields);
+function moveDown(player) {
+    const nextNode = player.node.nextElementSibling;
+    if (nextNode && playerListConfig.cmp(player, new Player(nextNode)) > 0) {
+        playerList.insertBefore(player.node, nextNode.nextElementSibling);
+        player.animate(() => moveDown(player));
+    }
+}
+
+socket.on("playerCreated", (fields) => {
+    const player = Player.clone(playerTemplate, fields);
+    playerList.appendChild(player.node);
     if (playerListConfig.editable) {
-        connectPlayerEvents(id, player);
+        connectPlayerEvents(player);
     }
-    updatePlayerPosition(id, player);
-    players.set(id, player);
+    updatePlayerPosition(player);
+    players.set(player.id, player);
+});
+
+socket.on("disconnect", () => {
+    window.location.reload();
 });
 
 socket.on("playerScoreSet", ({ id, score }) => {
     const player = players.get(id);
     player.score = score;
-    updatePlayerPosition(id, player);
+    updatePlayerPosition(player);
 });
 
 socket.on("playerDeleted", ({ id }) => {
@@ -80,7 +87,7 @@ socket.on("playerDeleted", ({ id }) => {
 });
 
 if (playerListConfig.editable) {
-    for (const [id, player] of players.entries()) {
-        connectPlayerEvents(id, player);
+    for (const player of players.values()) {
+        connectPlayerEvents(player);
     }
 }
