@@ -16,7 +16,7 @@ import {
     sendHttpError,
     addCurrentPathInfo,
 } from "./src/middleware/app.js";
-import { readdir, readFile } from "fs/promises";
+import { readdir } from "fs/promises";
 import { readFileSync } from "fs";
 
 const pathTo = (relPath) => path.join(import.meta.dirname, relPath);
