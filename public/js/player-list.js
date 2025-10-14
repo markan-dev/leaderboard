@@ -70,10 +70,6 @@ socket.on("playerCreated", (fields) => {
     players.set(player.id, player);
 });
 
-socket.on("disconnect", () => {
-    window.location.reload();
-});
-
 socket.on("playerScoreSet", ({ id, score }) => {
     const player = players.get(id);
     player.score = score;
