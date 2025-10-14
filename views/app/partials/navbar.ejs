@@ -1,4 +1,6 @@
 <% if(session.isAuthenticated) { %>
+    <a href="<%= api.get.leaderboard  %>">Leaderboard</a>
+    <a href="<%= api.get.dashboard  %>">Dashboard</a>
     <a href="<%= api.get.logOut  %>">Log Out</a>
 <% } %>
 <a href="https://www.chapeaubasgame.com">

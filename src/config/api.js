@@ -11,7 +11,7 @@ export default {
         createPlayer: "/player",
     },
     put: {
-        player: "/player",
+        setPlayerScore: "/player",
     },
     delete: {
         player: "/player",

@@ -4,8 +4,8 @@ export default {
     },
     scripts: {
         default: [],
-        login: "/js/login.js",
         dashboard: "/js/dashboard.js",
-        leaderboard: "/js/leaderboard.js",
+        login: "/js/login.js",
+        playerList: "/js/player-list.js",
     },
 };

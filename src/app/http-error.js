@@ -1,9 +1,15 @@
 export default class HttpError extends Error {
-    constructor(statusCode, message, isPostError) {
+    constructor(code, message) {
         super(message ?? "Unknown Error");
-        this.statusCode = statusCode ?? 500;
-        this.isPostError = isPostError;
         this.name = this.constructor.name;
+        this.code = code ?? 500;
         Error.captureStackTrace(this, this.constructor);
+    }
+
+    json() {
+        return {
+            code: this.code,
+            message: this.message,
+        };
     }
 }

@@ -6,16 +6,20 @@ import api from "../config/api.js";
 export function requireAuth(req, res, next) {
     if (req.session.locals.isAuthenticated) {
         next();
-    } else {
+    } else if (req.method === "GET") {
         res.render("app/login");
+    } else {
+        next(new HttpError(403, "Acces denied."));
     }
 }
 
 export function requireNoAuth(req, res, next) {
-    if (req.session.locals.isAuthenticated) {
-        res.redirect(api.get.home);
-    } else {
+    if (!req.session.locals.isAuthenticated) {
         next();
+    } else if (req.method === "GET") {
+        res.redirect(api.get.dashboard);
+    } else {
+        next(new HttpError(403, "Acces denied."));
     }
 }
 

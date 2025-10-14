@@ -1,5 +1,1 @@
-#### Editing players
-
-#### Sockets
-
 #### Styles

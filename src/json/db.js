@@ -74,15 +74,14 @@ class SelectFrom {
     }
 
     leftJoin(tableName, foreignKey) {
-        return new SelectFrom(
-            this.#tableGetter,
-            this.#fieldNames,
-            this.#rows.map((r) =>
-                r
-                    ? { ...r, ...this.#tableGetter(tableName)[r[foreignKey]] }
-                    : null,
-            ),
+        this.#rows = this.#rows.map((r) =>
+            r ? { ...r, ...this.#tableGetter(tableName)[r[foreignKey]] } : null,
         );
+        return this;
+    }
+
+    orderBy(comparator) {
+        return new SelectFromOrderBy(this.#fieldNames, this.#rows, comparator);
     }
 
     *fetch_all() {
@@ -101,6 +100,30 @@ class SelectFrom {
     }
 }
 
+class SelectFromOrderBy {
+    #fieldNames;
+    #rows;
+    #comparator;
+
+    constructor(fieldNames, rows, comparator) {
+        this.#fieldNames = fieldNames;
+        this.#rows = rows;
+        this.#comparator = comparator;
+    }
+
+    *fetch_all() {
+        const result = select(this.#fieldNames, createTable(this.#rows));
+        result.sort(this.#comparator);
+        for (const row of result) {
+            yield row;
+        }
+    }
+
+    fetch_one() {
+        return this.fetch_all().next().value;
+    }
+}
+
 class SelectFromWhere {
     #fieldNames;
     #rows;
@@ -112,11 +135,49 @@ class SelectFromWhere {
         this.#predicate = predicate;
     }
 
+    orderBy(comparator) {
+        return new SelectFromWhereOrderBy(
+            this.#fieldNames,
+            this.#rows,
+            this.#predicate,
+            comparator,
+        );
+    }
+
     *fetch_all() {
         const result = select(
             this.#fieldNames,
             createTable(this.#rows).filter(this.#predicate),
         );
+        for (const row of result) {
+            yield row;
+        }
+    }
+
+    fetch_one() {
+        return this.fetch_all().next().value;
+    }
+}
+
+class SelectFromWhereOrderBy {
+    #fieldNames;
+    #rows;
+    #predicate;
+    #comparator;
+
+    constructor(fieldNames, rows, predicate, comparator) {
+        this.#fieldNames = fieldNames;
+        this.#rows = rows;
+        this.#predicate = predicate;
+        this.#comparator = comparator;
+    }
+
+    *fetch_all() {
+        const result = select(
+            this.#fieldNames,
+            createTable(this.#rows).filter(this.#predicate),
+        );
+        result.sort(this.#comparator);
         for (const row of result) {
             yield row;
         }

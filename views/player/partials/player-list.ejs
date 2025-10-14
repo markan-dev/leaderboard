@@ -1,0 +1,28 @@
+<template id="player-template">
+    <%- include("./player", {
+        username: "",
+        score: "",
+        id: "",
+        editable,
+    })%>
+</template>
+<ol class="player-list" id="player-list">
+<% for (const player of players) { %>
+    <%- include("./player", { ...player, editable }) %>
+<% } %>
+</ol>
+<script>
+    const playerListConfig = {
+        editable: <%= editable %>,
+        cmp: <%- cmp.toString() %>,
+        api: {
+            put: {
+                setPlayerScore: "<%= api.put.setPlayerScore %>",
+            },
+            delete: {
+                player: "<%= api.delete.player %>",
+            },
+        },
+    };
+</script>
+<script src="<%= public.scripts.playerList %>" type="module"></script>

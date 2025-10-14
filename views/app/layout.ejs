@@ -12,17 +12,15 @@
         <% }) %>
         <title>Chapeau Bas - <%= title %></title>
     </head>
-    <body data-bs-theme="dark" class="d-flex flex-column min-vh-100">
-        <% if(typeof disableNavbar === "undefined") { %>
-        <header class="sticky-top shadow">
+    <body>
+        <header>
             <%- include("./partials/navbar") %>
         </header>
-        <% } %>
         <main>
             <%- body %>
             <div id="alert-container"></div>
         </main>
-        <footer class="text-center">
+        <footer>
             <%- include("./partials/footer") %>
         </footer>
     </body>

@@ -8,6 +8,8 @@ import {
     requireNoAuth,
 } from "../middleware/auth.js";
 import { asyncHandler } from "../app/utils.js";
+import { useSchema } from "../middleware/schema.js";
+import { logInSchema } from "../schemas/app.js";
 
 const router = Router();
 
@@ -16,6 +18,7 @@ router.get(api.get.home, controller.homeGet);
 router.post(
     api.post.logIn,
     requireNoAuth,
+    useSchema(logInSchema),
     asyncHandler(authorize),
     controller.logInPost,
 );

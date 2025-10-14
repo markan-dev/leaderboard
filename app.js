@@ -7,28 +7,30 @@ import expressSession from "express-session";
 import https from "https";
 import method_override from "method-override";
 import path from "path";
+import { Server } from "socket.io";
 import { isJsFile } from "./src/app/utils.js";
 import {
     initializeSession,
     notFound,
     mapInternalError,
     sendHttpError,
+    addCurrentPathInfo,
 } from "./src/middleware/app.js";
 import { readdir, readFile } from "fs/promises";
-
-const app = express();
+import { readFileSync } from "fs";
 
 const pathTo = (relPath) => path.join(import.meta.dirname, relPath);
 
-export const connect = new JsonDB(pathTo(config.db.path));
+const sslConfig = {
+    key: readFileSync(pathTo(config.ssl.keyPath)),
+    cert: readFileSync(pathTo(config.ssl.certPath)),
+};
 
-const session = expressSession({
-    secret: config.session.secret,
-    resave: false,
-    saveUninitialized: true,
-    store: new JsonSessionStore(pathTo(config.session.storePath)),
-    cookie: { secure: true, expires: config.session.expirationTime },
-});
+const app = express();
+const server = https.createServer(sslConfig, app);
+
+export const io = new Server(server);
+export const connect = new JsonDB(pathTo(config.db.path));
 
 main();
 
@@ -43,6 +45,14 @@ async function main() {
     app.set("views", viewsDir);
     app.set("layout", path.join(viewsDir, "app/layout"));
 
+    const session = expressSession({
+        secret: config.session.secret,
+        resave: false,
+        saveUninitialized: true,
+        store: new JsonSessionStore(pathTo(config.session.storePath)),
+        cookie: { secure: true, expires: config.session.expirationTime },
+    });
+
     app.use(
         express.json(),
         method_override("_method"),
@@ -50,6 +60,7 @@ async function main() {
         expressLayouts,
         session,
         initializeSession,
+        addCurrentPathInfo,
     );
 
     const routesDir = pathTo(config.dirs.routes);
@@ -67,14 +78,7 @@ async function main() {
 
     app.use(notFound, mapInternalError, sendHttpError);
 
-    const sslCfgPaths = [config.ssl.keyPath, config.ssl.certPath];
-    const [key, cert] = await Promise.all(
-        sslCfgPaths.map((p) => readFile(pathTo(p))),
-    );
-
-    https
-        .createServer({ key, cert }, app)
-        .listen(config.server.port, config.server.host, () => {
-            console.log(`https://${config.server.host}:${config.server.port}`);
-        });
+    server.listen(config.server.port, config.server.host, () => {
+        console.log(`https://${config.server.host}:${config.server.port}`);
+    });
 }

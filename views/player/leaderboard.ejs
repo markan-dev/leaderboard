@@ -2,7 +2,4 @@
 Leaderboard
 <%- contentFor("body") %>
 Leaderboard
-<% for (const player of players) { %>
-    <%- include("./partials/player", player) %>
-<% } %>
-<script src="<%= public.scripts.leaderboard %>" type="module"></script>
+<%- include("./partials/player-list", { players, cmp, editable: false }) %>

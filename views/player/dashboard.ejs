@@ -2,12 +2,10 @@
 Dashboard
 <%- contentFor("body") %>
 Dashboard
-<% for (const player of players) { %>
-    <%- include("./partials/player", {...player, editable: true}) %>
-<% } %>
+<%- include("./partials/player-list", { players, cmp, editable: true }) %>
 <form id="add-player-form" method="post" action="<%= api.post.createPlayer %>">
     <label for="username">Username:</label>
-    <input type="text" id="username" name="username">
+    <input type="text" required id="username" name="username">
     <button>Add</button>
-<form>
+</form>
 <script src="<%= public.scripts.dashboard %>" type="module"></script>

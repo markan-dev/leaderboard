@@ -8,6 +8,11 @@ export function initializeSession(req, res, next) {
     next();
 }
 
+export function addCurrentPathInfo(req, res, next) {
+    res.locals.currentPath = req.originalUrl;
+    next();
+}
+
 export function notFound(_req, _res, next) {
     next(new HttpError(404, "Page not found."));
 }
@@ -16,21 +21,17 @@ export function mapInternalError(err, _req, _res, next) {
     if (!(err instanceof HttpError)) {
         console.error(err.stack);
         next(new HttpError(500, "Internal Server Error."));
+    } else {
+        next(err);
     }
-    next(err);
 }
 
 export function sendHttpError(err, req, res, next) {
-    if (!err) {
-        next();
-    }
-    if (req.method === "GET") {
-        const errInfo = {
-            statusCode: err.statusCode,
-            message: err.message,
-        };
-        res.status(err.statusCode).render("app/error", errInfo);
+    if (!(err instanceof HttpError)) {
+        next(err);
+    } else if (req.method === "GET") {
+        res.status(err.code).render("app/error", err.json());
     } else {
-        sendResponse(res, err.statusCode, { message: err.message });
+        sendResponse(res, err.code, { message: err.message });
     }
 }

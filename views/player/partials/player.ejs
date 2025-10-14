@@ -1,9 +1,9 @@
-<div>
-    Username: <%= username %>
-    Score: <%= score %>
-    <% if(typeof editable !== "undefined" && editable) { %>
-        <button>-</button>
-        <button>+</button>
-        <button>delete</button>
+<li class="player" data-id="<%= id %>" data-username="<%= username %>" data-score="<%= score %>">
+    <span class="username"><%= username %></span>
+    <span class="score"><%= score %></span>
+    <% if(editable) { %>
+        <button class="decrease-score-btn">-</button>
+        <button class="increase-score-btn">+</button>
+        <button class="delete-btn">delete</button>
     <% } %>
-</div>
+</li>

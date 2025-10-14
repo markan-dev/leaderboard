@@ -1,8 +1,9 @@
+const alertContainer = document.getElementById("alert-container");
+
 export function displayAlert(text, ...classes) {
     const alertNode = document.createElement("div");
     alertNode.classList.add("alert", ...classes);
     alertNode.textContent = text;
-    const alertContainer = document.getElementById("alert-container");
     alertContainer.insertAdjacentElement("afterbegin", alertNode);
 }
 
