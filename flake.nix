@@ -16,6 +16,12 @@
           buildInputs = with pkgs; [
             nodejs
           ];
+
+          shellHook = ''
+            if ! [ -d "node_modules" ]; then
+              npm i
+            fi
+          '';
         };
       }
     );
