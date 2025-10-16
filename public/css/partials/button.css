@@ -1,0 +1,35 @@
+.button {
+    background-color: var(--primary-color);
+    border-radius: var(--main-border-radius);
+    border: 1px solid var(--secondary-color);
+    padding: 0;
+    display: grid;
+    place-items: center;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    letter-spacing: inherit;
+    color: var(--highlight-color);
+    height: var(--row-height);
+    cursor: pointer;
+    transition: border-color 150ms ease-in-out;
+}
+
+.button svg {
+    width: 1.5em;
+    fill: var(--highlight-color);
+}
+
+.button:hover {
+    border-color: var(--primary-color);
+}
+
+.button.danger {
+    outline-color: var(--danger-color);
+    --color: var(--highlight-color);
+    background-color: var(--danger-color);
+}
+
+.button.danger:hover {
+    border-color: var(--danger-color);
+}

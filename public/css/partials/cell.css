@@ -1,0 +1,7 @@
+.cell {
+    display: grid;
+    place-items: center;
+    border-radius: var(--main-border-radius);
+    border: var(--main-border);
+    background-color: var(--highlight-color);
+}

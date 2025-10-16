@@ -1,3 +1,5 @@
+const animStepDuration = 300;
+
 export default class Player {
     #node;
     #animationIntervalHandle;
@@ -51,12 +53,16 @@ export default class Player {
 
     set score(score) {
         this.#node.setAttribute("data-score", score);
-        this.#node.querySelector(".score").textContent = score;
+        const scoreNode = this.#node.querySelector(".score");
+        scoreNode.textContent = score;
+        scoreNode.style.animationName = "none";
+        scoreNode.offsetWidth;
+        scoreNode.style.animationName = null;
     }
 
     animate(callback) {
         clearInterval(this.#animationIntervalHandle);
-        this.#animationIntervalHandle = setInterval(callback, 500);
+        this.#animationIntervalHandle = setInterval(callback, animStepDuration);
     }
 
     connectDeleted(handler) {

@@ -1,0 +1,30 @@
+body {
+    margin: 0;
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    font-family:
+        Playfair display,
+        serif;
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.08rem;
+    word-break: break-word;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+::selection {
+    background-color: #66666688;
+}
+
+:focus-visible {
+    outline: 2px solid var(--primary-color);
+}
+
+svg {
+    fill: var(--primary-color);
+}

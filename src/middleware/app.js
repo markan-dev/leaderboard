@@ -30,7 +30,7 @@ export function sendHttpError(err, req, res, next) {
     if (!(err instanceof HttpError)) {
         next(err);
     } else if (req.method === "GET") {
-        res.status(err.code).render("app/error", err.json());
+        res.status(err.code).render("error", err.json());
     } else {
         sendResponse(res, err.code, { message: err.message });
     }

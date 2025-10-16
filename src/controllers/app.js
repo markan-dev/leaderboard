@@ -10,7 +10,7 @@ export async function logInPost(_req, res) {
 }
 
 export async function logInGet(_req, res) {
-    res.render("app/login");
+    res.render("login");
 }
 
 export async function logOutGet(_req, res) {

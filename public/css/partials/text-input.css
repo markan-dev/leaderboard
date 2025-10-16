@@ -1,0 +1,11 @@
+.text-input {
+    border-radius: var(--main-border-radius);
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    letter-spacing: inherit;
+    padding: 0 1em;
+    height: var(--row-height);
+    border: var(--main-border);
+    background-color: var(--highlight-color);
+}

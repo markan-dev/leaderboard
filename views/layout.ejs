@@ -1,0 +1,37 @@
+<%
+    const navLinks = [
+        { href: api.get.dashboard, text: "Dashboard" },
+        { href: api.get.leaderboard, text: "Leaderboard" },
+        { href: api.get.logOut, text: "Log Out" },
+    ];
+%>
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" type="image/png" href="<%= public.images.icon %>">
+        <% public.styles.default.forEach((style) => { %>
+            <link rel="stylesheet" href="<%= style %>">
+        <% }) %>
+        <% public.scripts.default.forEach((script) => { %>
+            <script src="<%= script %>" defer type="module"></script>
+        <% }) %>
+        <title>Chapeau Bas - <%= title %></title>
+    </head>
+    <body>
+        <%- include("./partials/header", { navLinks }) %>
+        <main class="main" id="main">
+            <div class="window">
+                <h1 class="window-title"><%= title %></h1>
+                <div class="window-content center">
+                    <%- body %>
+                </div>
+            </div>
+            <div id="alert-container" class="alert-container"></div>
+            <div class="background-mask"></div>
+        </main>
+        <%- include("./partials/footer") %>
+        <div class="bg-image" style='background-image: url("<%= public.images.background %>")'></div>
+    </body>
+</html>

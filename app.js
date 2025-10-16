@@ -43,7 +43,7 @@ async function main() {
     const viewsDir = pathTo(config.dirs.views);
 
     app.set("views", viewsDir);
-    app.set("layout", path.join(viewsDir, "app/layout"));
+    app.set("layout", path.join(viewsDir, "layout"));
 
     const session = expressSession({
         secret: config.session.secret,

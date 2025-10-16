@@ -7,7 +7,7 @@ export function requireAuth(req, res, next) {
     if (req.session.locals.isAuthenticated) {
         next();
     } else if (req.method === "GET") {
-        res.render("app/login");
+        res.render("login");
     } else {
         next(new HttpError(403, "Acces denied."));
     }

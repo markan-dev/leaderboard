@@ -6,7 +6,11 @@
         editable,
     })%>
 </template>
-<ol class="player-list" id="player-list">
+<div class="player-list-header">
+    <div class="username cell">Username</div>
+    <div class="score cell">Score</div>
+</div>
+<ol class="player-list list center" id="player-list">
 <% for (const player of players) { %>
     <%- include("./player", { ...player, editable }) %>
 <% } %>
@@ -14,7 +18,10 @@
 <script>
     const playerListConfig = {
         editable: <%= editable %>,
-        cmp: <%- cmp.toString() %>,
+        ordering: {
+            animate: <%= ordering.animate %>,
+            cmp: <%- ordering.cmp.toString() %>,
+        },
         api: {
             put: {
                 setPlayerScore: "<%= api.put.setPlayerScore %>",

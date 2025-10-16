@@ -1,0 +1,11 @@
+.window {
+    padding: 1.7rem 3rem;
+    border-radius: var(--main-border-radius);
+    box-shadow: var(--main-shadow);
+    background-color: var(--secondary-color);
+}
+
+.window-title {
+    text-align: center;
+    margin-top: 0;
+}

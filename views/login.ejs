@@ -1,0 +1,9 @@
+<%- contentFor("title") %>
+Log In
+<%- contentFor("body") %>
+<form id="login-form" class="login-form" method="post" action="<%= api.post.logIn %>">
+    <input type="password" required placeholder="Password" class="text-input info" name="password">
+    <br>
+    <button type="submit" class="button">Log In</button>
+</form>
+<script src="<%= public.scripts.login %>" type="module"></script>

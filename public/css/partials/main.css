@@ -1,0 +1,53 @@
+.main {
+    align-items: center;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    gap: var(--main-gap);
+    min-height: 100vh;
+    padding-block: 5rem;
+    position: relative;
+    font-size: medium;
+}
+
+.alert-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--main-gap);
+    height: calc(var(--max-alert-count) * (3em + var(--main-gap)));
+    padding-inline: var(--main-gap);
+    overflow-y: hidden;
+}
+
+.alert {
+    text-align: center;
+    box-shadow: var(--main-shadow);
+    padding: 1em;
+    border-radius: var(--main-border-radius);
+    background-color: var(--primary-color);
+    color: var(--highlight-color);
+    animation: fade-out 300ms 1000ms forwards;
+}
+
+.alert.danger {
+    background-color: var(--danger-color);
+}
+
+@keyframes fade-out {
+    to {
+        opacity: 0;
+    }
+}
+
+.bg-image {
+    position: fixed;
+    background-repeat: no-repeat;
+    background-position: top;
+    background-size: 120%;
+    z-index: -1;
+    width: 100%;
+    height: 100vh;
+    top: 0;
+}

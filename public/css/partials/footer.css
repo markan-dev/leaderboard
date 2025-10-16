@@ -1,0 +1,5 @@
+.footer {
+    height: 5rem;
+    background-color: var(--primary-color);
+    color: var(--highlight-color);
+}

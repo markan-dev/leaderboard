@@ -1,0 +1,15 @@
+:root {
+    --highlight-color: #ffffff;
+    --primary-color: #11151c;
+    --secondary-color: #dfdfd8;
+    --danger-color: #dc3545;
+
+    --main-shadow: 0 0 5px #000000;
+    --main-gap: 1rem;
+    --main-border: 1px solid var(--primary-color);
+    --username-width: 24em;
+    --score-width: 8em;
+    --row-height: 3em;
+    --main-border-radius: 3px;
+    --max-alert-count: 3;
+}

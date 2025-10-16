@@ -1,0 +1,4 @@
+.error-container .return-link {
+    margin-top: var(--main-gap);
+    font-size: medium;
+}

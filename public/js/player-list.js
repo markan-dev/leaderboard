@@ -7,6 +7,7 @@ const players = createPlayers(document.getElementsByClassName("player"));
 const playerList = document.getElementById("player-list");
 const playerTemplate = document.getElementById("player-template");
 const socket = io.connect();
+const ordering = playerListConfig.ordering;
 
 function createPlayers(nodes) {
     return new Map(
@@ -21,7 +22,7 @@ const deletePlayer = (player) => {
         action: `${playerListConfig.api.delete.player}/${player.id}`,
         method: "delete",
     };
-    makeRequest(req, (_) => displayAlert("Deleted player.", "success"));
+    makeRequest(req, (_) => displayAlert("Player deleted."));
 };
 
 const modifyPlayerScore = (transform) => (player) => {
@@ -30,7 +31,7 @@ const modifyPlayerScore = (transform) => (player) => {
         method: "put",
         body: { score: transform(player.score) },
     };
-    makeRequest(req, (_) => displayAlert("Player score updated.", "success"));
+    makeRequest(req, (_) => displayAlert("Player score updated."));
 };
 
 function connectPlayerEvents(player) {
@@ -44,19 +45,27 @@ function updatePlayerPosition(player) {
     moveDown(player);
 }
 
+function runAnimationStep(player, step) {
+    if (ordering.animate) {
+        player.animate(() => step(player));
+    } else {
+        step(player);
+    }
+}
+
 function moveUp(player) {
     const prevNode = player.node.previousElementSibling;
-    if (prevNode && playerListConfig.cmp(player, new Player(prevNode)) < 0) {
+    if (prevNode && ordering.cmp(player, new Player(prevNode)) < 0) {
         playerList.insertBefore(player.node, prevNode);
-        player.animate(() => moveUp(player));
+        runAnimationStep(player, moveUp);
     }
 }
 
 function moveDown(player) {
     const nextNode = player.node.nextElementSibling;
-    if (nextNode && playerListConfig.cmp(player, new Player(nextNode)) > 0) {
+    if (nextNode && ordering.cmp(player, new Player(nextNode)) > 0) {
         playerList.insertBefore(player.node, nextNode.nextElementSibling);
-        player.animate(() => moveDown(player));
+        runAnimationStep(player, moveDown);
     }
 }
 
@@ -86,4 +95,5 @@ if (playerListConfig.editable) {
     for (const player of players.values()) {
         connectPlayerEvents(player);
     }
+    playerList.classList.add("editable");
 }

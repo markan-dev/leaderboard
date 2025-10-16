@@ -1,0 +1,15 @@
+.login-form {
+    width: 25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.login-form .text-input {
+    width: 100%;
+}
+
+.login-form .button {
+    width: 50%;
+    align-self: flex-end;
+}

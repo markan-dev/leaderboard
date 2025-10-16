@@ -5,17 +5,17 @@ import { io } from "../../app.js";
 
 export function leaderboardGet(_req, res) {
     const cmp = (a, b) => b.score - a.score;
-    res.render("player/leaderboard", {
+    res.render("leaderboard", {
         players: Player.getAllSorted(cmp),
-        cmp,
+        ordering: { cmp, animate: true },
     });
 }
 
 export function dashboardGet(_req, res) {
     const cmp = (a, b) => a.username.localeCompare(b.username);
-    res.render("player/dashboard", {
+    res.render("dashboard", {
         players: Player.getAllSorted(cmp),
-        cmp,
+        ordering: { cmp, animate: false },
     });
 }
 

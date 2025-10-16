@@ -5,11 +5,11 @@ export function displayAlert(text, ...classes) {
     alertNode.classList.add("alert", ...classes);
     alertNode.textContent = text;
     alertContainer.insertAdjacentElement("afterbegin", alertNode);
-    setTimeout(() => alertNode.remove(), 2000);
+    setTimeout(() => alertNode.remove(), 1300);
 }
 
 export function displayError(message, code) {
-    displayAlert(`Error${code ? ` ${code}` : ""}: "${message}"`, "danger");
+    displayAlert(message, "danger");
 }
 
 export function displayHttpError(res) {

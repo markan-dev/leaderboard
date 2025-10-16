@@ -1,0 +1,54 @@
+.player-list:not(.editable) {
+    list-style-type: decimal;
+}
+
+.player-content .username,
+.player-content .score {
+    animation: blink 600ms;
+}
+
+@keyframes blink {
+    0%,
+    50% {
+        color: var(--highlight-color);
+        background-color: var(--primary-color);
+    }
+}
+
+.player {
+    transition: position 500ms;
+}
+
+.player::marker {
+    font-weight: bold;
+}
+
+.player-list-header {
+    user-select: none;
+    text-transform: uppercase;
+}
+
+.player-list-header .username,
+.player-content .username {
+    width: var(--username-width);
+}
+
+.player-list-header .username,
+.player-list-header .score {
+    background-color: var(--primary-color);
+    color: var(--highlight-color);
+}
+
+.player-list-header .score,
+.player-content .score {
+    width: var(--score-width);
+}
+
+.player-content,
+.player-list-header {
+    display: flex;
+    height: var(--row-height);
+    font-weight: bold;
+    gap: var(--main-gap);
+    margin-bottom: var(--main-gap);
+}

@@ -14,7 +14,7 @@ export const createPlayerSchema = {
             errorMessage: "Username must be between 3 and 20 characters long.",
         },
         matches: {
-            options: /^\w+$/,
+            options: /^[A-Za-z0-9\sąćęłńóśżźĄĆĘŁŃÓŚŻŹ_]+$/,
             errorMessage:
                 "Username can only contain letters, numbers, and underscores.",
         },

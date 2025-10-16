@@ -1,0 +1,21 @@
+.add-player-form {
+    margin-bottom: var(--main-gap);
+    display: flex;
+    gap: var(--main-gap);
+}
+
+.add-player-form .text-input,
+.add-player-form .score {
+    font-weight: bold;
+    color: #757575;
+}
+
+.add-player-form .text-input {
+    width: var(--username-width);
+    text-align: center;
+}
+
+.add-player-form .score {
+    width: var(--score-width);
+    user-select: none;
+}

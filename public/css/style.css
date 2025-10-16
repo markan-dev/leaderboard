@@ -1,3 +1,5 @@
-body {
-    /* background: url("https://www.chapeaubasgame.com/cdn/shop/files/54632653721_7dc5602348_k.jpg"); */
-}
+@import "./vars.css";
+@import "./partials/index.css";
+@import "./dashboard.css";
+@import "./error.css";
+@import "./login.css";

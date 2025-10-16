@@ -1,0 +1,15 @@
+.background-mask {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    isolation: isolate;
+    background-color: 33333333;
+    backdrop-filter: blur(8px);
+    animation: fade-out 300ms 300ms forwards;
+}
+
+@keyframes fade-out {
+    to {
+        opacity: 0;
+    }
+}

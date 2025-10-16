@@ -1,0 +1,19 @@
+<div class="announcement-bar center">
+    Inspired by tradition. Crafted for now.
+</div>
+<header class="header">
+    <div class="banner">
+        <a href="https://www.chapeaubasgame.com" class="banner-link">
+            <img src="<%= public.images.banner %>" class="banner-image">
+        </a>
+    </div>
+    <% if(session.isAuthenticated) { %>
+    <nav class="nav center">
+        <ul class="nav-list list">
+            <% navLinks.forEach((link) => { %>
+                <%- include("./nav-link", link) %>
+            <% }) %>
+        </ul>
+    </nav>
+    <% } %>
+</header>
