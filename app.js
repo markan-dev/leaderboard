@@ -4,7 +4,7 @@ import config from "./src/config/index.js";
 import express, { Router } from "express";
 import expressLayouts from "express-ejs-layouts";
 import expressSession from "express-session";
-import https from "https";
+import http from "http";
 import method_override from "method-override";
 import path from "path";
 import { Server } from "socket.io";
@@ -17,17 +17,11 @@ import {
     addCurrentPathInfo,
 } from "./src/middleware/app.js";
 import { readdir } from "fs/promises";
-import { readFileSync } from "fs";
 
 const pathTo = (relPath) => path.join(import.meta.dirname, relPath);
 
-const sslConfig = {
-    key: readFileSync(config.ssl.keyPath),
-    cert: readFileSync(config.ssl.certPath),
-};
-
 const app = express();
-const server = https.createServer(sslConfig, app);
+const server = http.createServer(app);
 
 export const io = new Server(server);
 export const connect = new JsonDB(pathTo(config.db.path));
@@ -48,9 +42,9 @@ async function main() {
     const session = expressSession({
         secret: config.session.secret,
         resave: false,
-        saveUninitialized: true,
+        saveUninitialized: false,
         store: new JsonSessionStore(pathTo(config.session.storePath)),
-        cookie: { secure: true, expires: config.session.expirationTime },
+        cookie: { expires: config.session.expirationTime },
     });
 
     app.use(
@@ -79,6 +73,6 @@ async function main() {
     app.use(notFound, mapInternalError, sendHttpError);
 
     server.listen(config.server.port, config.server.host, () => {
-        console.log(`https://${config.server.host}:${config.server.port}`);
+        console.log(`http://${config.server.host}:${config.server.port}`);
     });
 }

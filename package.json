@@ -17,7 +17,6 @@
         "express-ejs-layouts": "^2.5.1",
         "express-session": "^1.18.2",
         "express-validator": "^7.2.1",
-        "https": "^1.0.0",
         "method-override": "^3.0.0",
         "socket.io": "^4.8.1"
     },
