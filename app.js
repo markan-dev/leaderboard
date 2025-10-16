@@ -22,8 +22,8 @@ import { readFileSync } from "fs";
 const pathTo = (relPath) => path.join(import.meta.dirname, relPath);
 
 const sslConfig = {
-    key: readFileSync(pathTo(config.ssl.keyPath)),
-    cert: readFileSync(pathTo(config.ssl.certPath)),
+    key: readFileSync(config.ssl.keyPath),
+    cert: readFileSync(config.ssl.certPath),
 };
 
 const app = express();

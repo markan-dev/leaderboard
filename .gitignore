@@ -1,5 +1,5 @@
-certs
 .env
 .direnv
-node_modules
-store
+node_modules/
+store/
+ssl/
