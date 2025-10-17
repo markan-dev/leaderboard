@@ -1,4 +1,6 @@
 .add-player-form {
+    width: 100%;
+    padding-right: calc((var(--row-height) + var(--main-gap)) * 2);
     margin-bottom: var(--main-gap);
     display: flex;
     gap: var(--main-gap);
@@ -11,7 +13,7 @@
 }
 
 .add-player-form .text-input {
-    width: var(--username-width);
+    flex: 1 0 auto;
     text-align: center;
 }
 

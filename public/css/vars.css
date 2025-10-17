@@ -5,11 +5,19 @@
     --danger-color: #dc3545;
 
     --main-shadow: 0 0 5px #000000;
-    --main-gap: 1rem;
+    --main-gap: 0.5rem;
     --main-border: 1px solid var(--primary-color);
-    --username-width: 24em;
-    --score-width: 8em;
-    --row-height: 3em;
+    --score-width: 5rem;
+    --row-height: 2em;
     --main-border-radius: 3px;
-    --max-alert-count: 3;
+    --max-alert-count: 1;
+}
+
+@media (min-width: 900px) {
+    :root {
+        --row-height: 2.5em;
+        --main-gap: 1rem;
+        --max-alert-count: 3;
+        --score-width: 8em;
+    }
 }

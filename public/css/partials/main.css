@@ -9,7 +9,12 @@
     min-height: 100vh;
     padding-block: 5rem;
     position: relative;
-    font-size: medium;
+}
+
+@media (min-width: 900px) {
+    .main {
+        font-size: medium;
+    }
 }
 
 .alert-container {

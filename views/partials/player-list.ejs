@@ -6,7 +6,7 @@
         editable,
     })%>
 </template>
-<div class="player-list-header">
+<div class="player-list-header<%= editable ? " editable" : ""%>">
     <div class="username cell">Username</div>
     <div class="score cell">Score</div>
 </div>

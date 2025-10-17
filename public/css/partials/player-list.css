@@ -2,6 +2,10 @@
     list-style-type: decimal;
 }
 
+.player-list {
+    min-width: unset;
+}
+
 .player-content .username,
 .player-content .score {
     animation: blink 600ms;
@@ -19,18 +23,40 @@
     transition: position 500ms;
 }
 
+.player,
+.player-content,
+.player-list {
+    width: 100%;
+}
+
+@media (min-width: 900px) {
+    .player-content {
+        width: auto;
+    }
+
+    .player-list {
+        min-width: 36rem;
+    }
+}
+
 .player::marker {
     font-weight: bold;
 }
 
+.player-list-header.editable {
+    padding-right: calc((var(--row-height) + var(--main-gap)) * 3);
+}
+
 .player-list-header {
+    display: flex;
+    width: 100%;
     user-select: none;
     text-transform: uppercase;
 }
 
 .player-list-header .username,
 .player-content .username {
-    width: var(--username-width);
+    flex: 1 0 auto;
 }
 
 .player-list-header .username,

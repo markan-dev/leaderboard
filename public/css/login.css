@@ -1,12 +1,20 @@
 .login-form {
-    width: 25rem;
+    width: 100%;
+    padding-inline: 1rem;
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
 }
 
+@media (min-width: 600px) {
+    .login-form {
+        padding-inline: 0;
+    }
+}
+
 .login-form .text-input {
     width: 100%;
+    padding: 0 1em;
 }
 
 .login-form .button {

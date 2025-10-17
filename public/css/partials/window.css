@@ -1,5 +1,6 @@
 .window {
-    padding: 1.7rem 3rem;
+    min-width: 95%;
+    padding: 2rem;
     border-radius: var(--main-border-radius);
     box-shadow: var(--main-shadow);
     background-color: var(--secondary-color);
@@ -8,4 +9,24 @@
 .window-title {
     text-align: center;
     margin-top: 0;
+}
+
+@media (min-width: 600px) {
+    .window {
+        min-width: 80%;
+        padding: 1rem 3rem;
+    }
+}
+
+@media (min-width: 900px) {
+    .window {
+        min-width: 60%;
+    }
+}
+
+@media (min-width: 1200px) {
+    .window {
+        min-width: unset;
+        width: auto;
+    }
 }
