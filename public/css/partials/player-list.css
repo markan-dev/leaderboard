@@ -2,6 +2,43 @@
     list-style-type: decimal;
 }
 
+.player-list:not(.editable) .player:nth-child(1) .username,
+.player-list:not(.editable) .player:nth-child(1) .score {
+    background: linear-gradient(
+        90deg,
+        #ffc305,
+        #ffc305,
+        10px,
+        var(--highlight-color) 200%
+    );
+}
+
+.player-list:not(.editable) .player:nth-child(-n + 3)::marker {
+    font-size: large;
+}
+
+.player-list:not(.editable) .player:nth-child(2) .username,
+.player-list:not(.editable) .player:nth-child(2) .score {
+    background: linear-gradient(
+        90deg,
+        #95959a,
+        #95959a,
+        10px,
+        var(--highlight-color) 200%
+    );
+}
+
+.player-list:not(.editable) .player:nth-child(3) .username,
+.player-list:not(.editable) .player:nth-child(3) .score {
+    background: linear-gradient(
+        90deg,
+        #ba6e47,
+        #ba6e47,
+        10px,
+        var(--highlight-color) 200%
+    );
+}
+
 .player-list {
     min-width: unset;
 }
