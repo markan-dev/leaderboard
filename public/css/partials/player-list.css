@@ -43,8 +43,8 @@
     min-width: unset;
 }
 
-.player-content .username,
-.player-content .score {
+.player-list .player-content .username,
+.player-list .player-content .score {
     animation: blink 600ms;
 }
 
