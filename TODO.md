@@ -1,1 +1,5 @@
-#### mobile responsiveness
+#### add confirm modal
+
+#### upgrade styles
+
+#### merging scores
