@@ -14,6 +14,7 @@
       in {
         default = pkgs.mkShell {
           buildInputs = with pkgs; [
+            docker
             nodejs
           ];
 
