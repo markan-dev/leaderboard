@@ -1,9 +1,11 @@
+#### responseCodes
+
 #### add confirm modal
 
-#### upgrade styles
+#### deletedItems + undo
 
-#### merging scores
+#### rewrite styles
 
 #### animations
 
-#### deletedItems + undo
+#### implement merging scores
