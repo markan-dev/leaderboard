@@ -49,6 +49,13 @@ docker compose up
 npm run dev
 ```
 
+## Subpages
+
+- [http://localhost:3000/leaderboard](http://localhost:3000/leaderboard)
+  (default)
+- [http://localhost:3000/dashboard](http://localhost:3000/dashboard)
+  (admin panel)
+
 ## License
 
 This project is licensed under the `MIT` License. See the [LICENSE](LICENSE)
