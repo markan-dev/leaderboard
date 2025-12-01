@@ -3,7 +3,8 @@
 ## Overview
 
 **leaderboard** is a leaderboard app written in `Node.js`.
-
+It uses websockets to update in real time on all connected clients.
+Only logged users can add new players and modify their scores.
 It uses a custom [wrapper](src/json/db.js) to a query `.json` file like an `SQL`
 database:
 
