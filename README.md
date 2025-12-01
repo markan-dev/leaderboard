@@ -24,6 +24,13 @@ export function findOne(filter) {
 }
 ```
 
+## Subpages
+
+- [http://localhost:3000/leaderboard](http://localhost:3000/leaderboard)
+  (default)
+- [http://localhost:3000/dashboard](http://localhost:3000/dashboard)
+  (admin panel)
+
 ![showcase](examples/showcase.gif)
 
 ## Prerequisites
@@ -49,13 +56,6 @@ docker compose up
 ```bash
 npm run dev
 ```
-
-## Subpages
-
-- [http://localhost:3000/leaderboard](http://localhost:3000/leaderboard)
-  (default)
-- [http://localhost:3000/dashboard](http://localhost:3000/dashboard)
-  (admin panel)
 
 ## License
 
