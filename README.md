@@ -40,7 +40,7 @@ export function findOne(filter) {
 **For production**:
 
 ```bash
-npm start
+docker compose up
 ```
 
 **For development**:
