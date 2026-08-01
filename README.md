@@ -1,5 +1,16 @@
 # Leaderboard
 
+<!--toc:start-->
+- [Leaderboard](#leaderboard)
+  - [Overview](#overview)
+  - [Subpages](#subpages)
+  - [Prerequisites](#prerequisites)
+  - [Using Nix](#using-nix)
+  - [Setup](#setup)
+  - [Running](#running)
+  - [License](#license)
+<!--toc:end-->
+
 ## Overview
 
 ![showcase](examples/showcase.gif)
@@ -37,13 +48,22 @@ export function findOne(filter) {
 
 - [npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm)
 
+## Using Nix
+
+If you use Nix run:
+
+```bash
+nix develop
+```
+
+This automatically installs all dependencies.
+
+## Setup
+
+To build this project, create a `.env` file based on
+[.env.example](.env.example)
+
 ## Running
-
-1. Install required packages via `npm i`.
-
-1. Create the `.env` file (see the [.env.example](.env.example)).
-
-1. Start a server.
 
 **For production**:
 
@@ -54,6 +74,7 @@ docker compose up
 **For development**:
 
 ```bash
+npm i
 npm run dev
 ```
 
