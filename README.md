@@ -1,19 +1,8 @@
 # Leaderboard
 
-<!--toc:start-->
-- [Leaderboard](#leaderboard)
-  - [Overview](#overview)
-  - [Subpages](#subpages)
-  - [Prerequisites](#prerequisites)
-  - [Using Nix](#using-nix)
-  - [Setup](#setup)
-  - [Running](#running)
-  - [License](#license)
-<!--toc:end-->
+![showcase](examples/showcase.gif)
 
 ## Overview
-
-![showcase](examples/showcase.gif)
 
 **leaderboard** is a leaderboard app written in `Node.js`.
 It uses WebSockets to update in real time on all connected clients.
